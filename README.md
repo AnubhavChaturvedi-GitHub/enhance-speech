@@ -12,6 +12,17 @@ A local, private rebuild of the Adobe Podcast "Enhance Speech" tool. Drop in aud
 
 Then open http://localhost:5840. The first run installs Python packages. The first file you process downloads the AI models (about 2 GB, and the BandIt v2 file comes from Zenodo, which can be slow), and the first transcript fetches Whisper. It needs `ffmpeg` and `uv`, both from Homebrew.
 
+## Use it from Claude
+
+The repo is also a Claude plugin with one skill, so Claude Code and the Claude desktop app can enhance files when asked ("clean up the audio in interview.mp4"). Nothing is hosted: it runs on your computer.
+
+```
+/plugin marketplace add AnubhavChaturvedi-GitHub/enhance-speech
+/plugin install enhance-speech@enhance-speech
+```
+
+The skill keeps its own copy of the app, its Python packages and the models in `~/.enhance-speech`. Without Claude, the same command line is `plugin/skills/enhance-speech/scripts/enhance.sh <file>`, or `python -m server.cli <file>` from this folder; `--help` lists the options (mix levels, stems, transcript, captions).
+
 ## What it does
 
 - Drag and drop, or choose, one file or many. They process in a queue.
@@ -45,7 +56,9 @@ Transcripts read the enhanced stem. Under noise or distortion so heavy that the 
 
 ## Project layout
 
-- `server/` FastAPI app, job queue, pipeline, model wrappers
+- `server/` FastAPI app, job queue, pipeline, model wrappers; `server/cli.py` is the command line
+- `plugin/` the Claude plugin: `skills/enhance-speech/SKILL.md` and the script it runs
+- `.claude-plugin/marketplace.json` lets Claude install the plugin straight from this repo
 - `server/vendor/bandit_v2/` BandIt v2 model code (MIT, from Music-Source-Separation-Training), trimmed to inference only
 - `web/` the interface, plain HTML, CSS and JavaScript with no build step
 - `bench/` the scripts that chose the models by scoring them against reference recordings
