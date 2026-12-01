@@ -1,0 +1,15 @@
+{
+  "name": "enhance-speech",
+  "description": "Studio-sounding speech from any audio or video file, made on your own computer.",
+  "owner": {
+    "name": "Anubhav Chaturvedi",
+    "url": "https://github.com/AnubhavChaturvedi-GitHub"
+  },
+  "plugins": [
+    {
+      "name": "enhance-speech",
+      "source": "./plugin",
+      "description": "Clean up and restore speech in audio or video files locally: removes noise and echo, separates speech, music and background, and can write stems, transcripts and captions."
+    }
+  ]
+}

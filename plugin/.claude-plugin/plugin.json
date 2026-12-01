@@ -1,0 +1,12 @@
+{
+  "name": "enhance-speech",
+  "version": "1.0.0",
+  "description": "Clean up and restore speech in audio or video files locally: removes noise and echo, separates speech, music and background, and can write stems, transcripts and captions.",
+  "author": {
+    "name": "Anubhav Chaturvedi",
+    "url": "https://github.com/AnubhavChaturvedi-GitHub"
+  },
+  "homepage": "https://github.com/AnubhavChaturvedi-GitHub/enhance-speech",
+  "repository": "https://github.com/AnubhavChaturvedi-GitHub/enhance-speech",
+  "keywords": ["audio", "speech", "podcast", "denoise", "video", "transcript"]
+}

@@ -91,7 +91,8 @@ class Separator:
             urllib.request.urlretrieve(self.URL, part)
             state = torch.load(part, map_location="cpu", weights_only=False)["state_dict"]
             # Under its real name only when complete: a partial file would fail every later job, and nothing would point at it.
-            torch.save({k.removeprefix("model."): v for k, v in state.items()}, saving)
+            # The checkpoint also carries the training loss's own weights, which the model refuses to load.
+            torch.save({k.removeprefix("model."): v for k, v in state.items() if k.startswith("model.")}, saving)
             os.replace(saving, path)
         finally:
             part.unlink(missing_ok=True)
